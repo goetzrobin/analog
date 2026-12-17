@@ -367,8 +367,6 @@ function toRoutes<TFile>(
     const route: Route = module
       ? {
           path: rawRoute.segment,
-          // Without this, the router loads an index page to look for a match
-          // when the URL points to another page.
           ...(isIndexPage ? { pathMatch: 'full' as const } : {}),
           loadChildren: () =>
             module!().then((m) => {

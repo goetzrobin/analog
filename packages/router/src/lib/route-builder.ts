@@ -179,11 +179,7 @@ function createOptionalCatchAllMatcher(paramName: string): UrlMatcher {
   };
 }
 
-/**
- * Stops the router from loading an index page to look for a match when the URL
- * points to another page. `pathMatch: 'full'` would do the same, but it also
- * rejects URLs with a named outlet, like `/(modal:details)`.
- */
+// `pathMatch: 'full'` also rejects URLs with a named outlet, like `/(modal:details)`.
 const hasNoRemainingSegments: CanMatchFn = (_route, segments) =>
   segments.length === 0;
 
